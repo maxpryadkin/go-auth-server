@@ -1,16 +1,31 @@
 # Сервер GO
-Реализация регистрации и входа пользователя.
+Реализованные методы для пользователя:
+```
+func NewAuthHandler(router *http.ServeMux, deps AuthHandlerDeps) {
+	handler := &AuthHandler{
+		Config:      deps.Config,
+		AuthService: deps.AuthService,
+	}
+	router.HandleFunc("POST /auth/login", handler.Login())
+	router.HandleFunc("POST /auth/register", handler.Register())
+}
+```
+Реализованные методы для ссылок:
+```
+func NewLinkHandler(router *http.ServeMux, deps LinkHandlerDeps) {
+	handler := &LinkHandler{
+		LinkRepository: deps.LinkRepository,
+	}
+	router.HandleFunc("POST /link", handler.Create())
+	router.Handle("PATCH /link/{id}", middleware.IsAuthed(handler.Update(), deps.Config))
+	router.HandleFunc("DELETE /link/{id}", handler.Delete())
+	router.HandleFunc("GET /{hash}", handler.GoTo())
+}
+```
 
-## Установленные библиотеки
-gorm.io/gorm - 
-gorm.io/driver/postgres - 
-github.com/joho/godotenv - 
-github.com/go-playground/validator/v10 - 
-golang.org/x/crypto/bcrypt - 
-github.com/golang-jwt/jwt/v5 - 
-
-## docker-compose.yml
-
+## База данных
+docker-compose.yml:
+```
 name: server_go
 services:
   postgres:
@@ -24,3 +39,5 @@ services:
       - ./postgres-data:/data/postgres
     ports:
       - "5432:5432"
+
+```

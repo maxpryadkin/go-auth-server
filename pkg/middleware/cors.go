@@ -20,7 +20,6 @@ func CORS(next http.Handler) http.Handler {
 			header.Set("Access-Control-Max-Age", "86400")
 			return
 		}
-
 		next.ServeHTTP(w, r)
 	})
 }

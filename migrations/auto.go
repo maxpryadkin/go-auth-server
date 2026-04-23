@@ -2,6 +2,7 @@ package main
 
 import (
 	"my-server/internal/link"
+	"my-server/internal/stat"
 	"my-server/internal/user"
 	"os"
 
@@ -22,5 +23,5 @@ func main() {
 		panic(err)
 	}
 	// Вызываем автомиграцию
-	db.AutoMigrate(&link.Link{}, &user.User{})
+	db.AutoMigrate(&link.Link{}, &user.User{}, &stat.Stat{})
 }

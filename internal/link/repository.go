@@ -59,3 +59,34 @@ func (repo *LinkRepository) GetById(id uint) (*Link, error) {
 	}
 	return &link, nil
 }
+
+// Выборочный запрос к базе данных
+// SELECT *
+// FROM "links"
+// WHERE deleted_at is null
+// ORDER BY id asc
+// LIMIT 5
+// OFFSET 0
+// Функция GetAll для запроса через gorm
+
+func (repo *LinkRepository) GetAll(limit, offset int) []Link {
+	var links []Link
+
+	repo.Database.
+		Table("links").
+		Where("deleted_at is null").
+		Order("is asc").
+		Limit(limit).
+		Offset(offset).
+		Scan(&links)
+	return links
+}
+
+func (repo *LinkRepository) Count() int64 {
+	var count int64
+	repo.Database.
+		Table("links").
+		Where("deleted_at is null").
+		Count(&count)
+	return count
+}

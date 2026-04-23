@@ -20,7 +20,6 @@ type AuthHandler struct {
 	*AuthService
 }
 
-// Инстанс нашего HelloHandler{}
 func NewAuthHandler(router *http.ServeMux, deps AuthHandlerDeps) {
 	// добавляем зависимость от config
 	handler := &AuthHandler{
